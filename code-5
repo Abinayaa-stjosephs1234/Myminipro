@@ -1,0 +1,289 @@
+// PROGRAM 1 
+#include <iostream>
+using namespace std;
+
+// Abstract class
+class Shape {
+public:
+    // Pure virtual function
+    virtual void area() = 0;
+};
+
+// Derived class for Rectangle
+class Rectangle : public Shape {
+    float length, breadth;
+
+public:
+    void getData() {
+        cout << "Enter length and breadth of rectangle: ";
+        cin >> length >> breadth;
+    }
+
+    void area() {
+        cout << "Area of Rectangle = " << length * breadth << endl;
+    }
+};
+
+// Derived class for Circle
+class Circle : public Shape {
+    float radius;
+
+public:
+    void getData() {
+        cout << "Enter radius of circle: ";
+        cin >> radius;
+    }
+
+    void area() {
+        cout << "Area of Circle = " << 3.14 * radius * radius << endl;
+    }
+};
+
+int main() {
+    Rectangle r;
+    Circle c;
+
+    r.getData();
+    r.area();
+
+    c.getData();
+    c.area();
+
+    return 0;
+}
+// program 2
+#include <iostream>
+using namespace std;
+
+class Employee
+{
+public:
+    virtual void calculateSalary() = 0;   // Pure virtual function
+};
+
+class FullTimeEmployee : public Employee
+{
+private:
+    float monthlySalary;
+
+public:
+    FullTimeEmployee(float salary)
+    {
+        monthlySalary = salary;
+    }
+
+    void calculateSalary()
+    {
+        cout << "Full Time Employee Salary: " << monthlySalary << endl;
+    }
+};
+
+class PartTimeEmployee : public Employee
+{
+private:
+    float hoursWorked;
+    float ratePerHour;
+
+public:
+    PartTimeEmployee(float hours, float rate)
+    {
+        hoursWorked = hours;
+        ratePerHour = rate;
+    }
+
+    void calculateSalary()
+    {
+        float salary = hoursWorked * ratePerHour;
+        cout << "Part Time Employee Salary: " << salary << endl;
+    }
+};
+
+int main()
+{
+    FullTimeEmployee f(30000);   // Monthly salary
+    PartTimeEmployee p(5, 200);  // 5 hours work, 200 per hour
+
+    f.calculateSalary();
+    p.calculateSalary();
+
+    return 0;
+}
+
+//PROGRAM 3
+#include <iostream>
+using namespace std;
+
+// Abstract class
+class Bank
+{
+public:
+    virtual void getData() = 0;
+    virtual void calculateInterest() = 0;
+};
+
+// SBI class
+class SBI : public Bank
+{
+    float principal, rate = 5, time, interest;
+
+public:
+    void getData()
+    {
+        cout << "Enter Principal and Time for SBI: ";
+        cin >> principal >> time;
+    }
+
+    void calculateInterest()
+    {
+        interest = (principal * rate * time) / 100;
+        cout << "SBI Interest = " << interest << endl;
+    }
+};
+
+// HDFC class
+class HDFC : public Bank
+{
+    float principal, rate = 6, time, interest;
+
+public:
+    void getData()
+    {
+        cout << "Enter Principal and Time for HDFC: ";
+        cin >> principal >> time;
+    }
+
+    void calculateInterest()
+    {
+        interest = (principal * rate * time) / 100;
+        cout << "HDFC Interest = " << interest << endl;
+    }
+};
+
+int main()
+{
+    SBI s;
+    HDFC h;
+
+    s.getData();
+    s.calculateInterest();
+
+    h.getData();
+    h.calculateInterest();
+
+    return 0;
+}
+//program 4
+
+#include <iostream>
+using namespace std;
+
+// Abstract class
+class Shopping
+{
+public:
+    virtual void getPrice() = 0;
+    virtual void finalPrice() = 0;
+};
+
+// Electronics class
+class Electronics : public Shopping
+{
+    float price, discount, total;
+
+public:
+    void getPrice()
+    {
+        cout << "Enter Electronics Price: ";
+        cin >> price;
+    }
+
+    void finalPrice()
+    {
+        discount = price * 0.10;   // 10% discount
+        total = price - discount;
+        cout << "Electronics Final Price: " << total << endl;
+    }
+};
+
+// Clothing class
+class Clothing : public Shopping
+{
+    float price, discount, total;
+
+public:
+    void getPrice()
+    {
+        cout << "Enter Clothing Price: ";
+        cin >> price;
+    }
+
+    void finalPrice()
+    {
+        discount = price * 0.20;   // 20% discount
+        total = price - discount;
+        cout << "Clothing Final Price: " << total << endl;
+    }
+};
+
+int main()
+{
+    Electronics e;
+    Clothing c;
+
+    e.getPrice();
+    e.finalPrice();
+
+    c.getPrice();
+    c.finalPrice();
+
+    return 0;
+}
+
+//PROGRAM 5
+
+#include <iostream>
+using namespace std;
+
+// Abstract base class
+class LibraryMember
+{
+public:
+    virtual void calculateFine(int daysLate) = 0;
+};
+
+// Student class
+class StudentMember : public LibraryMember
+{
+public:
+    void calculateFine(int daysLate)
+    {
+        cout << "Student Fine: " << daysLate * 2 << endl;
+    }
+};
+
+// Faculty class
+class FacultyMember : public LibraryMember
+{
+public:
+    void calculateFine(int daysLate)
+    {
+        cout << "Faculty Fine: " << daysLate * 5 << endl;
+    }
+};
+
+int main()
+{
+    LibraryMember *lm;   // base class pointer
+    StudentMember s;
+    FacultyMember f;
+
+    lm = &s;
+    lm->calculateFine(3);
+
+    lm = &f;
+    lm->calculateFine(3);
+
+    return 0;
+}
+
+
